@@ -1,0 +1,10 @@
+[project]
+name = "ai-audio-runtime"
+version = "0.1.0"
+description = "Local-first realtime subtitle, hotkey consecutive interpretation, and virtual microphone runtime MVP."
+requires-python = ">=3.10"
+dependencies = []
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+
