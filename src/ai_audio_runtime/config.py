@@ -7,11 +7,12 @@ from dataclasses import dataclass, field
 from pathlib import Path
 
 CONFIG_PATH = Path.home() / ".config" / "ai-audio-runtime" / "config.toml"
+PROJECT_CONFIG_PATH = Path(__file__).resolve().parents[2] / "config" / "config.toml"
 
 DEFAULTS: dict = {
     "hotkey": {"key": "F8", "modifiers": []},
     "language": {"source": "zh", "target": "en"},
-    "asr": {"endpoint": "http://127.0.0.1:8000", "model": "Qwen3-ASR-1.7B"},
+    "asr": {"endpoint": "http://127.0.0.1:8001", "model": "Qwen3-ASR-1.7B"},
     "translation": {"backend": "stub", "api_key": "", "model": ""},
     "tts": {"backend": "stub", "api_key": "", "model": ""},
     "devices": {"input": "", "output": ""},
@@ -67,7 +68,7 @@ class AppConfig:
 
 def load_config(path: Path | None = None) -> AppConfig:
     """Load config from TOML file, falling back to defaults."""
-    path = path or CONFIG_PATH
+    path = path or (PROJECT_CONFIG_PATH if PROJECT_CONFIG_PATH.exists() else CONFIG_PATH)
     cfg = AppConfig()
     if not path.exists():
         return cfg

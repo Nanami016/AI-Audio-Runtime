@@ -3,7 +3,7 @@
 Launches the subtitle overlay UI and wires it to the real pipeline.
 Run from the project root:
 
-    .venv/bin/python -m ai_audio_runtime.app
+    uv run python -m ai_audio_runtime.app
 
 Or:
 
@@ -16,6 +16,8 @@ import sys
 
 from PySide6.QtCore import Qt, QTimer
 from PySide6.QtWidgets import QApplication, QWidget, QVBoxLayout, QHBoxLayout, QPushButton, QLabel, QComboBox
+
+import requests
 
 from .config import load_config
 from .asr_client import MLXASRClient
@@ -54,8 +56,11 @@ class ControlPanel(QWidget):
         dev_row.addWidget(QLabel("Mic:"))
         self.device_combo = QComboBox()
         self.device_combo.addItem("Default", None)
-        for dev in MicCapture.list_devices():
-            self.device_combo.addItem(f"[{dev['index']}] {dev['name']}", dev["index"])
+        try:
+            for dev in MicCapture.list_devices():
+                self.device_combo.addItem(f"[{dev['index']}] {dev['name']}", dev["index"])
+        except Exception as e:
+            self.device_combo.addItem(f"Unable to list devices: {e}", None)
         dev_row.addWidget(self.device_combo)
         layout.addLayout(dev_row)
 
@@ -98,6 +103,8 @@ class App:
         self.subtitle = SubtitleWindow()
         self.subtitle.show()
         panel.show()
+        self.subtitle.set_status("Ready - click Start")
+        panel.status_label.setText("Checking ASR service...")
 
         asr = MLXASRClient(
             endpoint=self.cfg.asr_endpoint,
@@ -105,10 +112,23 @@ class App:
         )
         translator = create_translator(self.cfg.translation)
 
+        try:
+            health = requests.get(f"{self.cfg.asr_endpoint}/health", timeout=2)
+            if health.ok:
+                panel.status_label.setText("ASR service online")
+            else:
+                panel.status_label.setText("ASR service returned error")
+        except requests.RequestException:
+            panel.status_label.setText("ASR service offline - start scripts/start_asr.sh")
+
         def on_start():
             source = panel.source_combo.currentText()
             target = panel.target_combo.currentText()
             device = panel.device_combo.currentData()
+
+            if isinstance(device, str) and device.startswith("Unable"):
+                panel.status_label.setText("No usable microphone detected")
+                return
 
             self.pipeline = SubtitlePipeline(
                 asr_client=asr,

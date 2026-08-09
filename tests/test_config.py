@@ -18,7 +18,7 @@ class ConfigTest(unittest.TestCase):
             path.write_text("not [valid toml")
             cfg = load_config(path)
         self.assertEqual(cfg.source_lang, "zh")
-        self.assertEqual(cfg.asr_endpoint, "http://127.0.0.1:8000")
+        self.assertEqual(cfg.asr_endpoint, "http://127.0.0.1:8001")
 
     def test_section_override(self) -> None:
         with tempfile.TemporaryDirectory() as tmp:

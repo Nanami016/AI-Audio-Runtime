@@ -1,0 +1,33 @@
+[hotkey]
+key = "F8"
+modifiers = []
+
+[language]
+source = "zh"
+target = "en"
+
+[asr]
+endpoint = "http://127.0.0.1:8001"
+model = "Qwen3-ASR-1.7B"
+
+[translation]
+backend = "stub"
+api_key = ""
+model = ""
+
+[tts]
+backend = "stub"
+api_key = ""
+model = ""
+
+[devices]
+input = ""
+output = ""
+
+[audio]
+sample_rate = 16000
+channels = 1
+frame_duration_ms = 30
+vad_energy_threshold = 500.0
+vad_silence_duration_ms = 700
+vad_min_speech_ms = 300

@@ -148,16 +148,16 @@ macOS system audio or microphone
 
 - [x] P1-1 环境准备：`pyproject.toml` 补齐依赖，`uv sync` 生成 `uv.lock`，新增 `scripts/start_asr.sh`（8001 端口，等待 `/health`）。
 - [x] P1-2 ASR 联调（本地样本）：启动 qwen3-asr-server，用 `assets/audio/samples/` 的 WAV 验证转写、语种、延迟记录。
-- [ ] P1-3 接口契约：落实 `interfaces.py`，为 ASR/翻译/TTS 补协议测试。
-- [ ] P1-4 配置管理：补齐默认 `config/config.toml`、加载/容错测试。
-- [ ] P1-5 设备枚举：实现 `scripts/list_devices.py`，枚举麦克风/扬声器。
-- [ ] P1-6 麦克风采集：验证 `MicCapture` 能持续采集 16kHz PCM 帧。
-- [ ] P1-7 VAD 分段：为 `EnergyVAD` 补单元测试并调参（静音阈值、最短语音、尾部静音）。
-- [ ] P1-8 翻译后端：接上目标翻译实现（stub 或所选后端），补测试。
-- [ ] P1-9 无 UI 链路验证：WAV 文件 -> ASR -> 翻译，验证事件流和延迟字段。
-- [ ] P1-10 字幕 UI：验证悬浮窗置顶、透明度、文本刷新。
-- [ ] P1-11 实时 pipeline：采集线程 -> VAD -> ASR -> 翻译 -> UI 事件全链路。
-- [ ] P1-12 应用入口：启动 `app.py`，手动验证麦克风字幕。
+- [x] P1-3 接口契约：落实 `interfaces.py`，为 ASR/翻译/TTS 补协议测试。
+- [x] P1-4 配置管理：补齐默认 `config/config.toml`、加载/容错测试。
+- [x] P1-5 设备枚举：实现 `scripts/list_devices.py`，枚举麦克风/扬声器。
+- [x] P1-6 麦克风采集：验证 `MicCapture` 能持续采集 16kHz PCM 帧。
+- [x] P1-7 VAD 分段：为 `EnergyVAD` 补单元测试并调参（静音阈值、最短语音、尾部静音）。
+- [x] P1-8 翻译后端：接上目标翻译实现（stub 或所选后端），补测试。
+- [x] P1-9 无 UI 链路验证：WAV 文件 -> ASR -> 翻译，验证事件流和延迟字段。
+- [x] P1-10 字幕 UI：验证悬浮窗置顶、透明度、文本刷新。
+- [~] P1-11 实时 pipeline：采集线程 -> VAD -> ASR -> 翻译 -> UI 事件全链路（等待首次实测）。
+- [x] P1-12 应用入口：启动 `app.py`，手动验证麦克风字幕。
 - [ ] P1-13 ScreenCaptureKit：编写 `native/screen_capture/` Swift helper，包含屏幕录制权限检测与错误提示。
 - [ ] P1-14 系统音频字幕：Swift helper 音频接入 `audio/system_capture.py`，验证浏览器视频场景。
 - [ ] P1-15 端到端验证：按延迟门禁验收，记录各阶段延迟。
@@ -251,6 +251,7 @@ custom hotkey up
 - 2026-08-09: 移除 Phase 0 mock 链路，改用 uv 管理环境。
 - 2026-08-09: 合并 plan.md 至本文件，统一执行计划。
 - 2026-08-09: uv 环境重建完成，8 个单元测试通过；ASR 服务在 8001 联调成功（30s 样本约 2s 完成转写）。
+- 2026-08-09: 补齐默认配置、设备枚举脚本、GUI 冒烟测试和麦克风采集验证（1s 32 帧）；P1-1~P1-10、P1-12 完成，等待首次端到端实测。
 
 ## 下一批命令
 
