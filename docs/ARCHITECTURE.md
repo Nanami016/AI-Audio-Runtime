@@ -206,7 +206,7 @@ Capture thread          Processing worker          UI thread (main)
 
 ## 后端接口契约
 
-各环节应定义统一接口（Python Protocol / ABC），让 mock 实现和真实实现共享同一个签名。Phase 1 开始前应完成以下接口定义，使 mock pipeline 自动验证接口形状：
+各环节应定义统一接口（Python Protocol / ABC），让不同后端实现共享同一个签名。Phase 1 代码骨架已落地以下接口定义：
 
 ```python
 from typing import Protocol
@@ -224,7 +224,7 @@ class TTSBackend(Protocol):
     def synthesize(self, text: str, language: str) -> bytes: ...
 ```
 
-每个接口的 mock 实现已在 Phase 0 的 `MockAudioRuntime` 中验证链路形状。Phase 1+ 的工作是逐个替换 mock 为真实实现，而不需要改 pipeline 编排逻辑。
+接口定义保持稳定后，Phase 1+ 的工作是按接口逐个接入真实后端（ASR、翻译、TTS），不需要改 pipeline 编排逻辑。
 
 容错策略（运行时）：
 

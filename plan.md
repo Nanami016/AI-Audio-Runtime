@@ -6,7 +6,7 @@
 
 ## 项目现状
 
-- Phase 0 已提交：文档、mock 链路、环境自检、基础测试。
+- Phase 0 已提交：文档、环境自检、基础测试。
 - 已有一批未提交的 Phase 1 代码骨架：`config.py`、`interfaces.py`、`asr_client.py`、`translation_client.py`、`audio/mic_capture.py`、`audio/vad.py`、`pipeline_real.py`、`ui/subtitle_window.py`、`app.py`。
 - 尚未验证：真实 ASR 联调、麦克风采集、字幕 UI 启动、端到端 pipeline。
 - 尚未实现：ScreenCaptureKit 系统音频采集、快捷键交替传译、TTS、虚拟麦克风、打包。
@@ -50,7 +50,7 @@ AI-Audio-Runtime/
 ├── pyproject.toml                  # 项目元数据 + 依赖声明
 ├── uv.lock                         # 依赖锁文件
 ├── README.md
-├── Makefile                        # check / mock / test / run / start-asr
+├── Makefile                        # check / test / run / start-asr
 ├── plan.md
 ├── config/
 │   └── config.toml                 # 默认配置（运行时复制到 ~/.config/ai-audio-runtime/）
@@ -60,7 +60,6 @@ AI-Audio-Runtime/
 │   └── REQUIREMENTS_AND_PHASES.md
 ├── scripts/
 │   ├── check_environment.py        # 环境自检
-│   ├── run_mock_pipeline.py        # mock 链路
 │   ├── test_asr.py                 # ASR 本地样本联调（Phase 1）
 │   ├── start_asr.sh                # 启动 qwen3-asr-server（8001）并等待健康检查
 │   └── list_devices.py             # 音频设备枚举 CLI
@@ -69,7 +68,6 @@ AI-Audio-Runtime/
 │   ├── app.py                      # 桌面应用入口
 │   ├── config.py                   # TOML 配置加载
 │   ├── interfaces.py               # ASR / Translation / TTS 协议
-│   ├── pipeline.py                 # mock pipeline（Phase 0）
 │   ├── pipeline_real.py            # 实时 pipeline 编排
 │   ├── asr_client.py               # MLX ASR HTTP 客户端
 │   ├── translation_client.py       # 翻译 adapter（stub + OpenAI 兼容）
@@ -94,7 +92,6 @@ AI-Audio-Runtime/
 │           ├── main.swift
 │           └── AudioStreamer.swift
 ├── tests/
-│   ├── test_mock_pipeline.py       # Phase 0 已有
 │   ├── test_config.py              # Phase 1 新增
 │   ├── test_vad.py                 # Phase 1 新增
 │   ├── test_asr_client.py          # Phase 1 新增

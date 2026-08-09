@@ -13,7 +13,7 @@
 
 | ID | 状态 | 优先级 | 需求 | 使用场景 | 验收标准 | 依赖 |
 | --- | --- | --- | --- | --- | --- | --- |
-| R-001 | [x] | P0 | 项目具备可运行的本地 MVP 骨架 | 后续所有功能开发的基础 | 能运行环境自检、mock 语音翻译链路和基础单元测试 | Python 3.10+ |
+| R-001 | [x] | P0 | 项目具备可运行的本地 MVP 骨架 | 后续所有功能开发的基础 | 能运行环境自检和基础单元测试 | Python 3.10+、uv |
 | R-002 | [ ] | P0 | macOS 系统音频实时字幕 | 浏览器视频、播放器、会议软件等声音从 macOS 播放出来时，生成实时字幕 | 能通过 ScreenCaptureKit 抓取系统音频，经过 ASR 和翻译后显示字幕 | ScreenCaptureKit（macOS 13+）；ASR；翻译后端；字幕 UI |
 | R-003 | [ ] | P0 | 麦克风实时字幕 | 用户直接对麦克风说话时，本地显示实时字幕 | 能选择麦克风输入，识别语音并显示字幕 | 麦克风权限；VAD；ASR；字幕 UI |
 | R-004 | [ ] | P0 | Qwen3-ASR-1.7B ASR 后端 | 系统音频字幕、麦克风字幕、快捷键翻译共用识别能力 | 本地音频样本能返回稳定 transcript，并记录 ASR 延迟 | MLX 推理环境（qwen3-asr-server）；音频预处理 |
@@ -38,9 +38,9 @@
 
 | 阶段 | 状态 | 目标 | 范围 | 主要交付物 | 完成门禁 | 对应需求 |
 | --- | --- | --- | --- | --- | --- | --- |
-| Phase 0 | [x] | 建立可运行项目骨架 | 不接真实模型和真实音频设备，先验证工程可执行 | README、执行计划、架构说明、mock runtime、自检脚本、基础测试 | `python3 scripts/check_environment.py` 通过；`python3 scripts/run_mock_pipeline.py` 通过；`python3 -m unittest` 通过 | R-001 |
+| Phase 0 | [x] | 建立可运行项目骨架 | 不接真实模型和真实音频设备，先验证工程可执行 | README、执行计划、架构说明、自检脚本、基础测试 | `uv run python scripts/check_environment.py` 通过；`uv run python -m unittest` 通过 | R-001 |
 | Phase 1A | [ ] | 设备枚举与音频权限探测 | 枚举 macOS 麦克风、扬声器等设备，检测 ScreenCaptureKit 系统音频采集可用性 | 设备列表 CLI 或最小 UI；权限状态输出；缺失设备提示 | 能识别麦克风、默认扬声器；能检测 ScreenCaptureKit 音频采集权限 | R-011 |
-| Phase 1B | [ ] | macOS 系统音频采集 | 使用 ScreenCaptureKit 抓取系统音频，覆盖浏览器视频、播放器和会议软件 | 系统音频 capture demo；音频片段保存或送入 mock ASR | 播放浏览器视频时，应用能通过 ScreenCaptureKit 采集到可验证的音频片段 | R-002、R-012 |
+| Phase 1B | [ ] | macOS 系统音频采集 | 使用 ScreenCaptureKit 抓取系统音频，覆盖浏览器视频、播放器和会议软件 | 系统音频 capture demo；音频片段保存或送入 ASR | 播放浏览器视频时，应用能通过 ScreenCaptureKit 采集到可验证的音频片段 | R-002、R-012 |
 | Phase 1C | [ ] | ASR 最小集成 | 接入 Qwen3-ASR-1.7B（MLX），先处理本地音频样本，再接实时片段 | ASR adapter；本地样本识别脚本；延迟日志 | 本地样本能返回 transcript；ASR 延迟可记录 | R-004、R-012 |
 | Phase 1D | [ ] | 实时字幕 MVP | 系统音频或麦克风音频经过 ASR/翻译后显示在悬浮字幕窗 | 字幕 UI；字幕事件流；句段级刷新 | 浏览器视频播放时能显示翻译字幕；字幕不嵌入具体应用 | R-002、R-003、R-005、R-006、R-012、R-016 |
 | Phase 2A | [ ] | 自定义快捷键录音 | 按住快捷键采集麦克风，松开后停止并生成音频片段 | 快捷键配置；录音状态；音频片段输出 | 快捷键可自定义；按下/松开行为稳定；录音文件可验证 | R-007、R-011 |

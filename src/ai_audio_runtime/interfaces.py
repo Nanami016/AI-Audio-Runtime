@@ -1,4 +1,4 @@
-"""Backend interface contracts shared by mock and real implementations."""
+"""Backend interface contracts shared by runtime implementations."""
 
 from __future__ import annotations
 

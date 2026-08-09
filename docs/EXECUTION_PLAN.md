@@ -4,9 +4,7 @@
 
 - [x] Phase 0: 初始化仓库结构和执行状态追踪文档。
 - [x] Phase 0: 添加本地环境自检脚本。
-- [x] Phase 0: 添加 mock 端到端运行时链路。
 - [x] Phase 0: 执行本地部署自检。
-- [x] Phase 0: 执行 mock 语音翻译链路。
 - [ ] Phase 1: 验证 ScreenCaptureKit 系统音频采集（无需安装虚拟音频设备）。
 - [ ] Phase 1: 集成 Qwen3-ASR-1.7B（MLX）作为 ASR 后端。
 - [ ] Phase 1: 添加麦克风采集和 VAD 分段。
@@ -36,7 +34,6 @@
 
 - 仓库结构
 - 环境自检脚本
-- Mock 运行时链路
 - 执行计划
 
 ### Phase 1: 实时字幕 MVP
@@ -113,7 +110,6 @@ custom hotkey up
 ## 部署门禁
 
 - [x] 环境自检通过。
-- [x] Mock 运行时链路通过。
 - [ ] 音频输入设备枚举可用，能识别麦克风。
 - [ ] ScreenCaptureKit 能采集系统音频并送入 ASR 链路。
 - [ ] ASR 后端能识别本地样本并返回文本。
@@ -127,7 +123,6 @@ custom hotkey up
 
 - 2026-06-26: 已创建初始执行计划和本地 MVP 骨架。
 - 2026-06-26: `python3 scripts/check_environment.py` 已通过。检测到 Python 3.14.6、macOS arm64 和 ffmpeg。进入 Phase 1 前，macOS 虚拟音频仍需要安装 BlackHole 或选择 Loopback。
-- 2026-06-26: `python3 scripts/run_mock_pipeline.py --text "我想确认一下今天的会议安排" --target-language en` 已通过，返回 `I would like to confirm today's meeting schedule.`
 - 2026-06-26: Phase 1 实时字幕范围已扩展为 macOS 扬声器输出/系统音频字幕，第一阶段不绑定会议软件；浏览器视频、播放器和会议软件都按同一音频采集链路处理。
 - 2026-06-26: 追加独立快捷键交替传译模式：用户按住自定义快捷键说中文，松开后转换为选择的外语，并通过扬声器输出。
 - 2026-06-26: 新增 [需求表与阶段实现表](REQUIREMENTS_AND_PHASES.md)，用于按需求 ID、阶段门禁和执行状态追踪后续开发。
@@ -141,6 +136,6 @@ custom hotkey up
 验证 ScreenCaptureKit 音频采集：
 
 ```bash
-python3 scripts/check_environment.py
-python3 scripts/run_mock_pipeline.py --audio-route virtual_mic
+uv sync
+uv run python scripts/check_environment.py
 ```
