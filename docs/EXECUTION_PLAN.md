@@ -146,8 +146,8 @@ macOS system audio or microphone
 
 > Phase 1 以"先验证核心风险、再补外围"为顺序：ASR 是最大不确定性，优先跑通。
 
-- [ ] P1-1 环境准备：`pyproject.toml` 补齐依赖，`uv sync` 生成 `uv.lock`，新增 `scripts/start_asr.sh`（8001 端口，等待 `/health`）。
-- [ ] P1-2 ASR 联调（本地样本）：启动 qwen3-asr-server，用 `assets/audio/samples/` 的 WAV 验证转写、语种、延迟记录。
+- [x] P1-1 环境准备：`pyproject.toml` 补齐依赖，`uv sync` 生成 `uv.lock`，新增 `scripts/start_asr.sh`（8001 端口，等待 `/health`）。
+- [x] P1-2 ASR 联调（本地样本）：启动 qwen3-asr-server，用 `assets/audio/samples/` 的 WAV 验证转写、语种、延迟记录。
 - [ ] P1-3 接口契约：落实 `interfaces.py`，为 ASR/翻译/TTS 补协议测试。
 - [ ] P1-4 配置管理：补齐默认 `config/config.toml`、加载/容错测试。
 - [ ] P1-5 设备枚举：实现 `scripts/list_devices.py`，枚举麦克风/扬声器。
@@ -250,6 +250,7 @@ custom hotkey up
 - 2026-07-01: 新增源语种手动选择、硬件最低要求和延迟预算拆解。
 - 2026-08-09: 移除 Phase 0 mock 链路，改用 uv 管理环境。
 - 2026-08-09: 合并 plan.md 至本文件，统一执行计划。
+- 2026-08-09: uv 环境重建完成，8 个单元测试通过；ASR 服务在 8001 联调成功（30s 样本约 2s 完成转写）。
 
 ## 下一批命令
 
