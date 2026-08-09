@@ -30,6 +30,6 @@ uv run python -m ai_audio_runtime.app
 
 ## 文档
 
-- [部署计划](plan.md)
+- [执行计划](docs/EXECUTION_PLAN.md)
 - [需求表与阶段实现表](docs/REQUIREMENTS_AND_PHASES.md)
 - [架构说明](docs/ARCHITECTURE.md)
