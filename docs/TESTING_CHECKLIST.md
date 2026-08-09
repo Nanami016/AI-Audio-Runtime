@@ -13,6 +13,17 @@
 | P-3 | ASR 服务已启动 | `./scripts/start_asr.sh` | 输出 `ASR server ready: http://127.0.0.1:8001/health` | | |
 | P-4 | 音频设备可枚举 | `uv run python scripts/list_devices.py` | 列出 `MacBook Pro麦克风` 等输入设备 | | |
 
+### ASR 服务管理
+
+| 操作 | 命令 | 预期结果 |
+| --- | --- | --- |
+| 启动 | `./scripts/start_asr.sh` 或 `./scripts/start_asr.sh start` | 输出 `ASR server ready: http://127.0.0.1:8001/health` |
+| 停止 | `./scripts/start_asr.sh stop` | 输出 `ASR server stopped`，端口 8001 释放 |
+| 重启 | `./scripts/start_asr.sh restart` | 先停止，再输出 `ASR server ready` |
+| 查看状态 | `./scripts/start_asr.sh status` | 输出 `ASR server is RUNNING on port 8001` |
+
+> 停止后如需继续测试，先运行启动命令，再启动应用。
+
 ## 应用启动
 
 | 编号 | 检查项 | 命令 / 操作 | 预期结果 | 状态 | 备注 |
